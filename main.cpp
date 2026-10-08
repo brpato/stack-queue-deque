@@ -10,7 +10,7 @@ Implement a queue using an array-based representation. 1/1
 Implement a queue using your own linked-list representation. 1/1
 Implement a deque using an array-based representation. 1/1
 Implement a deque using your own linked-list representation. 1/1
-For each structure, demonstrate insertion and removal operations, empty handling, and a sequence of at least 10 operations.
+For each structure, demonstrate insertion and removal operations, empty handling, and a sequence of at least 10 operations. 1/1
 */
 
 class AStack{ //push(n), pop(), peek(), empty(), size()
@@ -34,7 +34,7 @@ public:
 
 	int peek(){ //look at the top of the array-stack
 		if(empty()){
-			throw runtime_error("empty");
+			throw runtime_error("cant peek empty stack");
 		}
 		return nums[count - 1];
 	}
@@ -72,7 +72,7 @@ public:
 
 	int peek(){
 		if(empty()){
-			throw runtime_error("empty");
+			throw runtime_error("cant peek empty stack");
 		}
 		return nums.front();
 	}
@@ -121,7 +121,7 @@ public:
 	//look at the front
 	int front(){
 		if(empty()){
-			throw runtime_error("empty");
+			throw runtime_error("front of empty queue dne");
 		}
 		return nums[fronti];
 	}
@@ -129,7 +129,7 @@ public:
 	//look at the back
 	int back(){
 		if(empty()){
-			throw runtime_error("empty");
+			throw runtime_error("back of empty queue dne");
 		}
 		return nums[(backi - 1 + 100) % 100];
 	}
@@ -167,14 +167,14 @@ public:
 
 	int front(){
 		if(empty()){
-			throw runtime_error("empty");
+			throw runtime_error("front of empty queue dne");
 		}
 		return nums.front();
 	}
 
 	int back(){
 		if(empty()){
-			throw runtime_error("empty");
+			throw runtime_error("back of empty queue dne");
 		}
 		return nums.back();
 	}
@@ -255,14 +255,14 @@ public:
 
 	int front(){
 		if(empty()){
-			throw runtime_error("empty");
+			throw runtime_error("front of empty deque dne");
 		}
 	    return nums[fronti];
 	}
 
 	int back(){
 		if(empty()){
-			throw runtime_error("empty");
+			throw runtime_error("back of empty deque dne");
 		}
 	    return nums[(backi - 1 + 100) % 100];
 	}
@@ -310,14 +310,14 @@ public:
 
     int front(){
         if(empty()){
-            throw runtime_error("empty");
+            throw runtime_error("front of empty deque dne");
         }
         return nums.front();
     }
 
     int back(){
         if(empty()){
-            throw runtime_error("empty");
+            throw runtime_error("back of empty deque dne");
         }
         return nums.back();
     }
@@ -366,8 +366,16 @@ int main(){
 	cout << "\n elements: " << stack1.size();
 	cout << "\n peeking top: " << stack1.peek() << endl;
 
-	/*LStack stack2;
-	cout << "\nList-Stack\n empty? " << boolalpha << stack2.empty() << "\n top to bottom: ";
+	LStack stack2;
+	stack2.pop();
+	cout << "\nList-Stack\n empty? " << boolalpha << stack2.empty() << "\n try to peek: ";;
+	try{
+		cout << stack2.peek();
+	}
+	catch(const runtime_error& e){
+		cout << e.what();
+	}
+	cout << "\n top to bottom: ";
 	stack2.push(16);
 	stack2.push(15);
 	stack2.push(14);
@@ -383,7 +391,22 @@ int main(){
 	cout << "\n peeking top: " << stack2.peek() << endl;
 
 	AQueue queue1;
-	cout << "\nArray-Queue\n empty? " << boolalpha << queue1.empty() << "\n front to back: ";
+	queue1.pop();
+	cout << "\nArray-Queue\n empty? " << boolalpha << queue1.empty() << "\n try to look at front: ";
+	try{
+		cout << queue1.front();
+	}
+	catch(const runtime_error& e){
+		cout << e.what();
+	}
+	cout << "\n try to look at back: ";
+	try{
+		cout << queue1.back();
+	}
+	catch(const runtime_error& e){
+		cout << e.what();
+	}
+	cout << "\n front to back: ";
 	queue1.push(24);
 	queue1.push(23);
 	queue1.push(22);
@@ -400,7 +423,22 @@ int main(){
 	cout << "\n peeking back: " << queue1.back() << endl;
 
 	LQueue queue2;
-	cout << "\nList-Queue\n empty? " << boolalpha << queue2.empty() << "\n front to back: ";
+	queue2.pop();
+	cout << "\nList-Queue\n empty? " << boolalpha << queue2.empty() << "\n try to look at front: ";
+	try{
+		cout << queue2.front();
+	}
+	catch(const runtime_error& e){
+		cout << e.what();
+	}
+	cout << "\n try to look at back: ";
+	try{
+		cout << queue2.back();
+	}
+	catch(const runtime_error& e){
+		cout << e.what();
+	}
+	cout << "\n front to back: ";
 	queue2.push(32);
 	queue2.push(31);
 	queue2.push(30);
@@ -417,7 +455,23 @@ int main(){
 	cout << "\n peeking back: " << queue2.back() << endl;
 
 	ADeque deque1;
-	cout << "\nArray-Deque\n empty? " << boolalpha << deque1.empty() << "\n front to back: ";
+	deque1.pop_front();
+	deque1.pop_back();
+	cout << "\nArray-Deque\n empty? " << boolalpha << deque1.empty() << "\n try to look at front: ";
+	try{
+		cout << deque1.front();
+	}
+	catch(const runtime_error& e){
+		cout << e.what();
+	}
+	cout << "\n try to look at back: ";
+	try{
+		cout << deque1.back();
+	}
+	catch(const runtime_error& e){
+		cout << e.what();
+	}
+	cout << "\n front to back: ";
 	deque1.push_back(36);
 	deque1.push_back(35);
 	deque1.push_back(34);
@@ -436,7 +490,23 @@ int main(){
 	cout << "\n peeking back: " << deque1.back() << endl;
 
 	LDeque deque2;
-	cout << "\nList-Deque\n empty? " << boolalpha << deque2.empty() << "\n front to back: ";
+	deque2.pop_front();
+	deque2.pop_back();
+	cout << "\nList-Deque\n empty? " << boolalpha << deque2.empty() << "\n try to look at front: ";
+	try{
+		cout << deque2.front();
+	}
+	catch(const runtime_error& e){
+		cout << e.what();
+	}
+	cout << "\n try to look at back: ";
+	try{
+		cout << deque2.back();
+	}
+	catch(const runtime_error& e){
+		cout << e.what();
+	}
+	cout << "\n front to back: ";
 	deque2.push_back(45);
 	deque2.push_back(44);
 	deque2.push_back(43);
@@ -452,7 +522,7 @@ int main(){
 	cout << " empty? " << deque2.empty();
 	cout << "\n elements: " << deque2.size();
 	cout << "\n peeking front: " << deque2.front();
-	cout << "\n peeking back: " << deque2.back();*/
+	cout << "\n peeking back: " << deque2.back();
 }
 
 
