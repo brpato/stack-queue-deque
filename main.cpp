@@ -25,7 +25,6 @@ public:
 		}
 	}
 
-
 	void pop(){ //the old top is essentially no longer a part of the array-stack
 		if(count > 0){
 			count--;
@@ -524,17 +523,3 @@ int main(){
 	cout << "\n peeking front: " << deque2.front();
 	cout << "\n peeking back: " << deque2.back();
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
