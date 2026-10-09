@@ -2,7 +2,7 @@
 
 ## A(rray)Stack and L(ist)Stack
 * push(n) pushes an int n to the top of the stack
-* pop() removes the top element
+* pop() removes the top element 
 * peek() returns the top element
 * empty() returns whether the stack is empty or not
 * size() returns the num of elements
@@ -27,3 +27,5 @@
 * empty() returns whether the deque is empty or not
 * size() returns the num of elements
 * print() prints the deque
+
+Array implementations don't actually remove the elements, they only have the potential to be replaced
