@@ -15,7 +15,7 @@ For each structure, demonstrate insertion and removal operations, empty handling
 
 class AStack{ //push(n), pop(), peek(), empty(), size()
 private:
-	int nums[100];
+	int nums[100]{};
 	int count = 0;
 public:
 	void push(const int n){ //push int n to the top/front of the array-stack
@@ -31,22 +31,22 @@ public:
 		}
 	}
 
-	int peek(){ //look at the top of the array-stack
+	int peek() const{ //look at the top of the array-stack
 		if(empty()){
 			throw runtime_error("cant peek empty stack");
 		}
 		return nums[count - 1];
 	}
 
-	bool empty(){
+	bool empty() const{
 		return count == 0;
 	}
 
-	int size(){
+	int size() const{
 	    return count;
 	}
 
-	void print(){
+	void print() const{
 		for(int i = count - 1; i >= 0; i--){
 			if(i < count - 1) cout << ", ";
 			cout << nums[i];
@@ -69,22 +69,22 @@ public:
 		}
 	}
 
-	int peek(){
+	int peek() const{
 		if(empty()){
 			throw runtime_error("cant peek empty stack");
 		}
 		return nums.front();
 	}
 
-	bool empty(){
+	bool empty() const{
 		return nums.empty();
 	}
 
-	int size(){
+	int size() const{
 		return nums.size();
 	}
 
-	void print(){
+	void print() const{
 		bool first = true;
 		for(int n : nums){
 			if(!first) cout << ", ";
@@ -97,7 +97,7 @@ public:
 
 class AQueue{ //push(n), pop(), front(), back(), empty(), size(), NEEDS TO BE CIRCULAR i 90-10 can be populated while 11-89 is unpopulated
 private:
-	int nums[100];
+	int nums[100]{};
 	int count = 0;
 	int fronti = 0;
 	int backi = 0;
@@ -118,7 +118,7 @@ public:
 	}
 
 	//look at the front
-	int front(){
+	int front() const{
 		if(empty()){
 			throw runtime_error("front of empty queue dne");
 		}
@@ -126,22 +126,22 @@ public:
 	}
 
 	//look at the back
-	int back(){
+	int back() const{
 		if(empty()){
 			throw runtime_error("back of empty queue dne");
 		}
 		return nums[(backi - 1 + 100) % 100];
 	}
 
-	bool empty(){
+	bool empty() const{
 		return count == 0;
 	}
 
-	int size(){
+	int size() const{
 		return count;
 	}
 
-	void print(){
+	void print() const{
 		for(int i = 0; i < count; i++){
 			if(i > 0) cout << ", ";
 			cout << nums[(fronti + i) % 100];
@@ -164,29 +164,29 @@ public:
 		}
 	}
 
-	int front(){
+	int front() const{
 		if(empty()){
 			throw runtime_error("front of empty queue dne");
 		}
 		return nums.front();
 	}
 
-	int back(){
+	int back() const{
 		if(empty()){
 			throw runtime_error("back of empty queue dne");
 		}
 		return nums.back();
 	}
 
-	bool empty(){
+	bool empty() const{
 		return nums.empty();
 	}
 
-	int size(){
+	int size() const{
 		return nums.size();
 	}
 
-	void print(){
+	void print() const{
 		bool first = true;
 		for(int n : nums){
 			if(!first) cout << ", ";
@@ -199,7 +199,7 @@ public:
 
 class ADeque{ //push_front(n), push_back(n), pop_front(), pop_back(), front(), back(), empty(), size()
 private:
-	int nums[100];
+	int nums[100]{};
 	int count = 0;
 	int fronti = 0;
 	int backi = 0;
@@ -252,29 +252,29 @@ public:
 	    }
 	}
 
-	int front(){
+	int front() const{
 		if(empty()){
 			throw runtime_error("front of empty deque dne");
 		}
 	    return nums[fronti];
 	}
 
-	int back(){
+	int back() const{
 		if(empty()){
 			throw runtime_error("back of empty deque dne");
 		}
 	    return nums[(backi - 1 + 100) % 100];
 	}
 
-	bool empty(){
+	bool empty() const{
 	    return count == 0;
 	}
 
-	int size(){
+	int size() const{
 	    return count;
 	}
 
-	void print(){
+	void print() const{
 		for(int i = 0; i < count; i++){
 			if(i > 0) cout << ", ";
 			cout << nums[(fronti + i) % 100];
@@ -307,29 +307,29 @@ public:
         }
     }
 
-    int front(){
+    int front() const{
         if(empty()){
             throw runtime_error("front of empty deque dne");
         }
         return nums.front();
     }
 
-    int back(){
+    int back() const{
         if(empty()){
             throw runtime_error("back of empty deque dne");
         }
         return nums.back();
     }
 
-    bool empty(){
+    bool empty() const{
         return nums.empty();
     }
 
-    int size(){
+    int size() const{
         return nums.size();
     }
 
-	void print(){
+	void print() const{
     	bool first = true;
     	for(int n : nums){
     		if(!first) cout << ", ";
@@ -343,14 +343,7 @@ public:
 int main(){
 	AStack stack1;
 	stack1.pop();
-	cout << "Array-Stack\n empty? " << boolalpha << stack1.empty() << "\n try to peek: ";;
-	try{
-		cout << stack1.peek();
-	}
-	catch(const runtime_error& e){
-		cout << e.what();
-	}
-	cout << "\n top to bottom: ";
+	cout << "Array-Stack\n empty? " << boolalpha << stack1.empty();
 	stack1.push(8);
 	stack1.push(7);
 	stack1.push(6);
@@ -359,22 +352,16 @@ int main(){
 	stack1.push(3);
 	stack1.push(2);
 	stack1.push(1);
-	stack1.pop(); //gets rid of 1
+	stack1.push(0);
+	stack1.pop(); //gets rid of 0
+	cout << "\n <pushed 8-0, 0 gets popped>\n top to bottom: ";
 	stack1.print();
-	cout << " empty? " << stack1.empty();
-	cout << "\n elements: " << stack1.size();
-	cout << "\n peeking top: " << stack1.peek() << endl;
+	cout << " empty? " << stack1.empty() << "\n elements: " << stack1.size() << "\n peeking top: " << stack1.peek() << endl;
 
 	LStack stack2;
 	stack2.pop();
-	cout << "\nList-Stack\n empty? " << boolalpha << stack2.empty() << "\n try to peek: ";;
-	try{
-		cout << stack2.peek();
-	}
-	catch(const runtime_error& e){
-		cout << e.what();
-	}
-	cout << "\n top to bottom: ";
+	cout << "\nList-Stack\n empty? " << boolalpha << stack2.empty();
+	stack2.push(17);
 	stack2.push(16);
 	stack2.push(15);
 	stack2.push(14);
@@ -384,28 +371,14 @@ int main(){
 	stack2.push(10);
 	stack2.push(9);
 	stack2.pop(); //gets rid of 9
+	cout << "\n <pushed 17-9, 9 gets popped>\n top to bottom: ";
 	stack2.print();
-	cout << " empty? " << stack2.empty();
-	cout << "\n elements: " << stack2.size();
-	cout << "\n peeking top: " << stack2.peek() << endl;
+	cout << " empty? " << stack2.empty() << "\n elements: " << stack2.size() << "\n peeking top: " << stack2.peek() << endl;
 
 	AQueue queue1;
 	queue1.pop();
-	cout << "\nArray-Queue\n empty? " << boolalpha << queue1.empty() << "\n try to look at front: ";
-	try{
-		cout << queue1.front();
-	}
-	catch(const runtime_error& e){
-		cout << e.what();
-	}
-	cout << "\n try to look at back: ";
-	try{
-		cout << queue1.back();
-	}
-	catch(const runtime_error& e){
-		cout << e.what();
-	}
-	cout << "\n front to back: ";
+	cout << "\nArray-Queue\n empty? " << boolalpha << queue1.empty();
+	queue1.push(25);
 	queue1.push(24);
 	queue1.push(23);
 	queue1.push(22);
@@ -413,31 +386,16 @@ int main(){
 	queue1.push(20);
 	queue1.push(19);
 	queue1.push(18);
-	queue1.push(17);
-	queue1.pop(); //gets rid of 16
+	queue1.pop(); //gets rid of 25
+	queue1.pop(); //gets rid of 24
+	cout << "\n <pushed 25-18, 25 and 24 gets popped>\n front to back: ";
 	queue1.print();
-	cout << " empty? " << queue1.empty();
-	cout << "\n elements: " << queue1.size();
-	cout << "\n peeking front: " << queue1.front();
-	cout << "\n peeking back: " << queue1.back() << endl;
+	cout << " empty? " << queue1.empty() << "\n elements: " << queue1.size() << "\n peeking front: " << queue1.front() << "\n peeking back: " << queue1.back() << endl;
 
 	LQueue queue2;
 	queue2.pop();
-	cout << "\nList-Queue\n empty? " << boolalpha << queue2.empty() << "\n try to look at front: ";
-	try{
-		cout << queue2.front();
-	}
-	catch(const runtime_error& e){
-		cout << e.what();
-	}
-	cout << "\n try to look at back: ";
-	try{
-		cout << queue2.back();
-	}
-	catch(const runtime_error& e){
-		cout << e.what();
-	}
-	cout << "\n front to back: ";
+	cout << "\nList-Queue\n empty? " << boolalpha << queue2.empty();
+	queue2.push(33);
 	queue2.push(32);
 	queue2.push(31);
 	queue2.push(30);
@@ -445,81 +403,47 @@ int main(){
 	queue2.push(28);
 	queue2.push(27);
 	queue2.push(26);
-	queue2.push(25);
+	queue2.pop(); //gets rid of 33
 	queue2.pop(); //gets rid of 32
+	cout << "\n <pushed 33-26, 33 and 32 gets popped>\n front to back: ";
 	queue2.print();
-	cout << " empty? " << queue2.empty();
-	cout << "\n elements: " << queue2.size();
-	cout << "\n peeking front: " << queue2.front();
-	cout << "\n peeking back: " << queue2.back() << endl;
+	cout << " empty? " << queue2.empty() << "\n elements: " << queue2.size() << "\n peeking front: " << queue2.front() << "\n peeking back: " << queue2.back() << endl;
 
 	ADeque deque1;
 	deque1.pop_front();
 	deque1.pop_back();
-	cout << "\nArray-Deque\n empty? " << boolalpha << deque1.empty() << "\n try to look at front: ";
-	try{
-		cout << deque1.front();
-	}
-	catch(const runtime_error& e){
-		cout << e.what();
-	}
-	cout << "\n try to look at back: ";
-	try{
-		cout << deque1.back();
-	}
-	catch(const runtime_error& e){
-		cout << e.what();
-	}
-	cout << "\n front to back: ";
+	cout << "\nArray-Deque\n empty? " << boolalpha << deque1.empty();
+	deque1.push_back(37);
 	deque1.push_back(36);
 	deque1.push_back(35);
 	deque1.push_back(34);
-	deque1.push_back(33);
-	deque1.push_front(37);
 	deque1.push_front(38);
 	deque1.push_front(39);
 	deque1.push_front(40);
 	deque1.push_front(41);
-	deque1.pop_front(); //gets rid of 41
-	deque1.pop_back(); //gets rid of 33
+	deque1.push_front(42);
+	deque1.pop_front(); //gets rid of 42
+	deque1.pop_back(); //gets rid of 34
+	cout << "\n <pushed 37-34 from the back, 38-42 from the front, 42 and 34 get popped>\n front to back: ";
 	deque1.print();
-	cout << " empty? " << deque1.empty();
-	cout << "\n elements: " << deque1.size();
-	cout << "\n peeking front: " << deque1.front();
-	cout << "\n peeking back: " << deque1.back() << endl;
+	cout << " empty? " << deque1.empty() << "\n elements: " << deque1.size() << "\n peeking front: " << deque1.front() << "\n peeking back: " << deque1.back() << endl;
 
 	LDeque deque2;
 	deque2.pop_front();
 	deque2.pop_back();
-	cout << "\nList-Deque\n empty? " << boolalpha << deque2.empty() << "\n try to look at front: ";
-	try{
-		cout << deque2.front();
-	}
-	catch(const runtime_error& e){
-		cout << e.what();
-	}
-	cout << "\n try to look at back: ";
-	try{
-		cout << deque2.back();
-	}
-	catch(const runtime_error& e){
-		cout << e.what();
-	}
-	cout << "\n front to back: ";
+	cout << "\nList-Deque\n empty? " << boolalpha << deque2.empty();
+	deque2.push_back(46);
 	deque2.push_back(45);
 	deque2.push_back(44);
 	deque2.push_back(43);
-	deque2.push_back(42);
-	deque2.push_front(46);
 	deque2.push_front(47);
 	deque2.push_front(48);
 	deque2.push_front(49);
 	deque2.push_front(50);
-	deque2.pop_front(); //gets rid of 50
-	deque2.pop_back(); //gets rid of 42
+	deque2.push_front(51);
+	deque2.pop_front(); //gets rid of 51
+	deque2.pop_back(); //gets rid of 43
+	cout << "\n <pushed 46-43 from the back, 47-51 from the front, 51 and 43 get popped>\n front to back: ";
 	deque2.print();
-	cout << " empty? " << deque2.empty();
-	cout << "\n elements: " << deque2.size();
-	cout << "\n peeking front: " << deque2.front();
-	cout << "\n peeking back: " << deque2.back();
+	cout << " empty? " << deque2.empty() << "\n elements: " << deque2.size() << "\n peeking front: " << deque2.front() << "\n peeking back: " << deque2.back();
 }
